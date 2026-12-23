@@ -1,0 +1,262 @@
+/* Official DevCenterX visual system */
+:root {
+  color-scheme: light dark;
+  --background: #eef1f4;
+  --foreground: #16212e;
+  --card: #fbfcfe;
+  --card-foreground: #16212e;
+  --border: #d6dde5;
+  --primary: #b3261e;
+  --primary-foreground: #ffffff;
+  --secondary: #8f1c16;
+  --muted: #e5e9ee;
+  --muted-foreground: #4a5767;
+  --accent: #f6e9e8;
+  --destructive: #b3261e;
+  --ring: #b3261e;
+  --gradient-primary: linear-gradient(135deg, #b3261e 0%, #8f1c16 100%);
+  --gradient-secondary: linear-gradient(135deg, #b3261e 0%, #8f1c16 100%);
+  --gradient-accent: linear-gradient(135deg, #b3261e 0%, #8f1c16 100%);
+  --gradient-warm: linear-gradient(135deg, #b3261e 0%, #8f1c16 100%);
+  --gradient-cool: linear-gradient(135deg, #fbfcfe 0%, #e5e9ee 100%);
+  --glass-bg: #fbfcfe;
+  --glass-border: #d6dde5;
+  --glass-shadow: none;
+  --shadow-glow: none;
+  --shadow-colored: 0 4px 14px rgba(179, 38, 30, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0f16;
+    --foreground: #e9eef5;
+    --card: #111823;
+    --card-foreground: #e9eef5;
+    --border: #273140;
+    --primary: #ff6257;
+    --primary-foreground: #0a0f16;
+    --secondary: #ff7b70;
+    --muted: #192331;
+    --muted-foreground: #9aa6b6;
+    --accent: #34201f;
+    --destructive: #ff6257;
+    --ring: #ff6257;
+    --gradient-primary: linear-gradient(135deg, #ff6257 0%, #ff7b70 100%);
+    --gradient-secondary: linear-gradient(135deg, #ff6257 0%, #ff7b70 100%);
+    --gradient-accent: linear-gradient(135deg, #ff6257 0%, #ff7b70 100%);
+    --gradient-warm: linear-gradient(135deg, #ff6257 0%, #ff7b70 100%);
+    --gradient-cool: linear-gradient(135deg, #111823 0%, #192331 100%);
+    --glass-bg: #111823;
+    --glass-border: #273140;
+    --shadow-colored: 0 4px 14px rgba(255, 98, 87, 0.14);
+  }
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden !important;
+  background: var(--background) !important;
+  color: var(--foreground) !important;
+  font-family: 'Instrument Sans', system-ui, sans-serif !important;
+  transition: none !important;
+}
+
+body::before {
+  opacity: 0.02 !important;
+  animation: none !important;
+}
+
+.header {
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  color: var(--foreground) !important;
+}
+
+.header::after {
+  opacity: 0 !important;
+}
+
+.logo,
+.logo:hover,
+.header .logo,
+.header .logo:hover {
+  color: var(--foreground) !important;
+  text-shadow: none !important;
+  font-family: 'Instrument Sans', system-ui, sans-serif !important;
+}
+
+.logo-icon {
+  fill: var(--primary) !important;
+  filter: none !important;
+}
+
+.card,
+.review-card,
+.welcome-card,
+.action-card,
+.review-form-container,
+.auth-container,
+.profile-info,
+.image-management,
+.profile-settings {
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  color: var(--card-foreground) !important;
+  transition: border-color 180ms ease, background-color 180ms ease !important;
+}
+
+.card::before,
+.welcome-card::before {
+  display: none !important;
+}
+
+.card:hover,
+.review-card:hover,
+.action-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  border-color: var(--primary) !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+.review-title,
+.section-title,
+.welcome-title {
+  color: var(--foreground) !important;
+  text-shadow: none !important;
+  font-family: 'Instrument Sans', system-ui, sans-serif !important;
+}
+
+.welcome-title {
+  background: var(--gradient-primary) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+p,
+label,
+.muted,
+.review-author,
+.review-content,
+.form-help,
+.auth-switch,
+.profile-joined {
+  color: var(--muted-foreground) !important;
+}
+
+a {
+  color: var(--primary);
+}
+
+.btn-primary,
+button.primary,
+.dashboard-btn.primary,
+.submit-btn {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  font-family: 'Instrument Sans', system-ui, sans-serif !important;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease !important;
+}
+
+.btn-primary:hover,
+button.primary:hover,
+.dashboard-btn.primary:hover,
+.submit-btn:hover {
+  background: var(--secondary) !important;
+  border-color: var(--secondary) !important;
+  transform: translateY(-1px);
+}
+
+.btn-secondary,
+.btn-ghost,
+.dashboard-btn:not(.primary) {
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+  color: var(--foreground) !important;
+  font-family: 'Instrument Sans', system-ui, sans-serif !important;
+}
+
+.btn-secondary:hover,
+.btn-ghost:hover,
+.dashboard-btn:not(.primary):hover {
+  background: var(--muted) !important;
+  border-color: var(--primary) !important;
+}
+
+input,
+textarea,
+select,
+.form-input,
+.form-textarea,
+.form-select {
+  max-width: 100%;
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+  color: var(--foreground) !important;
+  font-family: 'Instrument Sans', system-ui, sans-serif !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted-foreground) !important;
+}
+
+.rating-number,
+.review-rating-value,
+.stat-number,
+.metric-value {
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(button, a, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px;
+}
+
+/* Keep motion calm while retaining brief loading/entry feedback. */
+.animate-float,
+.animate-pulse,
+.skeleton {
+  animation: none !important;
+}
+
+.loading-spinner,
+.btn-loading::after {
+  animation-duration: 700ms !important;
+}
+
+@media (max-width: 480px) {
+  .reviews-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .welcome-card,
+  .card,
+  .auth-container,
+  .review-form-container {
+    min-width: 0;
+    padding-inline: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
