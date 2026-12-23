@@ -1,0 +1,53 @@
+name: Ajuste de cobre
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/dcx-copper2.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Append copper details
+        run: |
+          cat >> devcenterx-theme.css <<'DCX_COPPER'
+
+          /* Keep red as the main action color */
+          :root {
+            --primary: #b3261e !important;
+            --secondary: #8f1c16 !important;
+            --ring: #b3261e !important;
+            --gradient-primary: linear-gradient(135deg, #b3261e 0%, #8f1c16 100%) !important;
+            --gradient-secondary: linear-gradient(135deg, #b3261e 0%, #8f1c16 100%) !important;
+          }
+          @media (prefers-color-scheme: dark) {
+            :root {
+              --primary: #ff6257 !important;
+              --secondary: #ff7b70 !important;
+              --ring: #ff6257 !important;
+              --gradient-primary: linear-gradient(135deg, #ff6257 0%, #ff7b70 100%) !important;
+              --gradient-secondary: linear-gradient(135deg, #ff6257 0%, #ff7b70 100%) !important;
+            }
+          }
+          .btn-primary, button.primary, .dashboard-btn.primary, .submit-btn, .auth-container .btn-primary {
+            background: var(--dcx-accent) !important;
+            background-image: none !important;
+            border-color: var(--dcx-accent) !important;
+            color: var(--dcx-on-accent) !important;
+          }
+          .btn-primary:hover, .auth-container .btn-primary:hover {
+            background: var(--dcx-accent-hover) !important;
+            border-color: var(--dcx-accent-hover) !important;
+          }
+          .btn-primary::before { background: transparent !important; }
+          DCX_COPPER
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add devcenterx-theme.css
+          git diff --cached --quiet || git commit -m "Afinar cobre y botones rojos"
+          git push
