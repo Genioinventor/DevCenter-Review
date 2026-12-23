@@ -260,3 +260,47 @@ textarea::placeholder {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Copper details: frames, rules, badges and numerals. Red stays the main action color. */
+:root {
+  --dcx-copper: #c99578;
+  --dcx-copper-deep: #8a5a3e;
+  --dcx-copper-ink: var(--dcx-copper-deep);
+  --dcx-copper-line: color-mix(in srgb, var(--dcx-copper-deep) 58%, transparent);
+  --dcx-copper-soft: color-mix(in srgb, var(--dcx-copper-deep) 10%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --dcx-copper-ink: var(--dcx-copper);
+    --dcx-copper-line: color-mix(in srgb, var(--dcx-copper) 55%, transparent);
+    --dcx-copper-soft: color-mix(in srgb, var(--dcx-copper) 12%, transparent);
+  }
+}
+.logo-icon {
+  fill: var(--dcx-copper-ink) !important;
+}
+.welcome-title, .section-title, .hero h1 {
+  text-decoration: underline !important;
+  text-decoration-color: var(--dcx-copper-ink) !important;
+  text-decoration-thickness: 1.5px !important;
+  text-underline-offset: 9px !important;
+}
+.hero .card, .welcome-card {
+  border-top: 2px solid var(--dcx-copper-ink) !important;
+}
+.review-card {
+  border-left: 2px solid var(--dcx-copper-ink) !important;
+}
+.user-avatar {
+  border: 1px solid var(--dcx-copper-ink) !important;
+}
+.btn-icon {
+  border-color: var(--dcx-copper-line) !important;
+  color: var(--dcx-copper-ink) !important;
+}
+.card:hover, .review-card:hover, .action-card:hover {
+  border-color: var(--dcx-copper-ink) !important;
+}
+.stat-number, .rating-number, .review-rating-value {
+  color: var(--dcx-copper-ink) !important;
+}
