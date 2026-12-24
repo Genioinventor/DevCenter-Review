@@ -1178,21 +1178,21 @@ function setTheme(theme) {
     const root = document.documentElement;
     
     if (theme === 'dark') {
-        root.style.setProperty('--background', '#0a0a0a');
-        root.style.setProperty('--foreground', '#fafafa');
-        root.style.setProperty('--card', '#1a1a1a');
-        root.style.setProperty('--card-foreground', '#fafafa');
-        root.style.setProperty('--border', '#27272a');
-        root.style.setProperty('--muted', '#18181b');
-        root.style.setProperty('--muted-foreground', '#a1a1aa');
+        root.style.setProperty('--background', '#0a0f16');
+        root.style.setProperty('--foreground', '#fbfcfe');
+        root.style.setProperty('--card', '#111823');
+        root.style.setProperty('--card-foreground', '#fbfcfe');
+        root.style.setProperty('--border', '#192331');
+        root.style.setProperty('--muted', '#111823');
+        root.style.setProperty('--muted-foreground', '#9aa6b6');
     } else if (theme === 'light') {
         root.style.setProperty('--background', '#ffffff');
-        root.style.setProperty('--foreground', '#0a0a0a');
+        root.style.setProperty('--foreground', '#0a0f16');
         root.style.setProperty('--card', '#ffffff');
-        root.style.setProperty('--card-foreground', '#0a0a0a');
-        root.style.setProperty('--border', '#e4e4e7');
-        root.style.setProperty('--muted', '#f4f4f5');
-        root.style.setProperty('--muted-foreground', '#71717a');
+        root.style.setProperty('--card-foreground', '#0a0f16');
+        root.style.setProperty('--border', '#e5e9ee');
+        root.style.setProperty('--muted', '#fbfcfe');
+        root.style.setProperty('--muted-foreground', '#4a5767');
     } else {
         // Auto - resetear a CSS media queries
         ['--background', '--foreground', '--card', '--card-foreground', '--border', '--muted', '--muted-foreground'].forEach(prop => {

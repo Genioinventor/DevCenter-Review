@@ -60,7 +60,7 @@ window.DevCenterConfig = {
         placeholders: {
             workspace: "Imágenes/profile-avatar.png",
             team: "Imágenes/profile-avatar.png",
-            loading: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='20' fill='%236366f1' opacity='0.3'/></svg>"
+            loading: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='20' fill='%236db8ff' opacity='0.3'/></svg>"
         }
     },
 
@@ -120,12 +120,12 @@ window.DevCenterConfig = {
     theme: {
         // Colores primarios (se aplicarán como CSS custom properties)
         colors: {
-            primary: "#6366f1",
-            secondary: "#f59e0b",
-            success: "#10b981",
-            warning: "#f59e0b",
-            danger: "#ef4444",
-            info: "#3b82f6"
+            primary: "#6db8ff",
+            secondary: "#8a5a3e",
+            success: "#1f66a8",
+            warning: "#8a5a3e",
+            danger: "#ff6257",
+            info: "#6db8ff"
         },
         
         // Tema por defecto: 'light', 'dark', 'auto'
